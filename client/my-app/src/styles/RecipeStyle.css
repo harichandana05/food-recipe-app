@@ -1,145 +1,297 @@
 /* Base styles for Recipes component */
 .Recipes {
+  margin: 7rem auto 20px;
+  max-width: 1200px;
+  padding: 0 1rem;
+}
+
+.recipes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+/* Category Filter Styles */
+.category-filter {
+  width: 100%;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background-color: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.category-filter h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  color: var(--color-brownie);
+}
+
+.category-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
-  margin: 20px;
-  margin-top: 7rem;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.category-btn {
+  padding: 0.5rem 1.2rem;
+  border: 1.5px solid #eaeaea;
+  background-color: white;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-brownie);
+  transition: all 0.2s ease;
+}
+
+.category-btn:hover {
+  border-color: var(--color-caramel);
+  color: var(--color-caramel);
+  background: rgba(192, 133, 82, 0.1);
+}
+
+.category-btn.active {
+  background-color: var(--color-caramel);
+  color: white;
+  border-color: var(--color-caramel);
+}
+
+.add-recipe-btn {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  background: linear-gradient(135deg, var(--color-caramel), var(--color-coffee));
+  color: white;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(192, 133, 82, 0.2);
+}
+
+.add-recipe-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(192, 133, 82, 0.3);
 }
 
 /* Style for each individual recipe card */
 .Recipe {
-  background-color: #f8f8f8;
-  border: 1px solid #ddd;
-  padding: 20px;
-  border-radius: 5px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  width: calc(33.33% - 20px); /* Three columns with 20px gap */
+  background-color: #fff;
+  padding: 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Style for recipe title */
-.Recipe h2 {
-  font-size: 20px;
-  margin-top: 0;
-  margin-bottom: 10px;
+.Recipe:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
 }
 
-/* Style for recipe image */
-.Recipe img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 5px;
+.recipe-header {
+  margin-bottom: 1rem;
 }
 
-/* Style for ingredients list */
+.recipe-header h2 {
+  font-size: 1.4rem;
+  margin: 0.8rem 0 0.4rem;
+  color: var(--color-brownie);
+  line-height: 1.3;
+}
+
+.recipe-description {
+  color: var(--color-coffee);
+  font-size: 0.95rem;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.category-badge {
+  background-color: rgba(192, 133, 82, 0.15);
+  color: var(--color-coffee);
+  padding: 0.3rem 0.8rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.recipe-posted-by {
+  font-size: 0.85rem;
+  color: var(--color-coffee);
+  margin: 0.8rem 0;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid #eee;
+}
+
+.recipe-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+/* Ingredients preview */
 .Recipe h3 {
-  font-size: 16px;
-  margin: 10px 0;
+  font-size: 1.05rem;
+  color: var(--color-brownie);
+  margin: 1rem 0 0.5rem;
 }
 
-.Recipe ul {
-  list-style-type: disc;
-  margin-left: 20px;
-  padding-left: 10px;
+.ingredients-preview {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--color-brownie);
+  flex-grow: 1;
 }
 
-/* Style for instructions */
-.Recipe p {
-  font-size: 14px;
-  line-height: 1.4;
-  margin-top: 10px;
+.ingredients-preview li {
+  margin-bottom: 0.3rem;
+  padding-left: 1.2rem;
+  position: relative;
 }
 
-/* Styling for regular links */
-.Recipe a {
-  color: #007bff; /* Default link color */
-  text-decoration: none; /* Remove underlines */
-  transition: color 0.3s ease; /* Smooth color transition on hover */
-  margin-left: 1rem;
+.ingredients-preview li::before {
+  content: "•";
+  color: var(--color-caramel);
+  position: absolute;
+  left: 0;
+  font-weight: bold;
 }
 
+.more-ingredients {
+  color: var(--color-coffee);
+  font-style: italic;
+  font-size: 0.85rem;
+}
 
+/* Instructions preview */
+.instructions-container {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #fdfdfd;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  flex-grow: 1;
+}
 
+.instructions-preview p {
+  font-size: 0.9rem;
+  color: var(--color-brownie);
+  margin: 0 0 0.5rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
 
-/* Style for delete button */
-.delete-button {
-  background-color: #dc3545;
-  color: #fff;
-  padding: 8px 15px;
+.read-more-hint {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--color-caramel);
+  margin-top: 0.5rem;
+  font-weight: 500;
+}
+
+/* Action Buttons */
+.recipe-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+.view-btn, .edit-recipe-btn, .add-to-favorites-button, .delete-button {
+  padding: 0.7rem;
   border: none;
-  border-radius: 3px;
-  font-size: 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
 }
 
-.delete-button:hover {
-  background-color: #c82333;
+.view-btn {
+  background: rgba(192, 133, 82, 0.15);
+  color: var(--color-coffee);
+  grid-column: span 2;
 }
 
-/* RecipeStyle.css */
+.view-btn:hover {
+  background: rgba(192, 133, 82, 0.25);
+}
 
-/* Existing styles for other elements... */
+.edit-recipe-btn {
+  background: #fbfbfb;
+  color: var(--color-coffee);
+  border: 1px solid #eaeaea;
+}
+
+.edit-recipe-btn:hover {
+  background: #f0f0f0;
+}
 
 .add-to-favorites-button {
-  background-color: #007bff; /* Blue color, you can change this to your preferred color */
-  color: #fff; /* Text color */
-  border: none;
-  padding: 5px 10px;
-  margin-top: 10px;
-  margin-left: 5px;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 16px;
+  background: #fff0f0;
+  color: #c62828;
 }
 
 .add-to-favorites-button:hover {
-  background-color: #0056b3; /* Darker blue color on hover */
+  background: #ffe0e0;
 }
 
-.no-recipes{
-  margin-top: 5rem;
+.delete-button {
+  background: #fcfcfc;
+  color: #d32f2f;
+  border: 1px solid #eaeaea;
 }
 
-/* Adjust the styles as needed to match your design preferences */
-
-
-/* Responsive Styles */
-
-/* For devices with a screen width between 320px and 480px */
-@media (min-width: 320px) and (max-width: 768px) {
-  .Recipes {
-    gap: 10px; /* Adjust the gap as needed for smaller screens */
-  }
-
-  .Recipe {
-    width: 100%; /* Make recipe cards occupy full width */
-  }
+.delete-button:hover {
+  background: #ffeeee;
 }
 
-
-
-
-/* For laptops and larger screens */
-@media (min-width: 992px) {
-  .Recipes {
-    gap: 40px;
-  }
-
-  .Recipe {
-    width: calc(33.33% - 40px); /* Three columns with 40px gap */
-  }
+/* Empty State */
+.no-recipes {
+  text-align: center;
+  margin-top: 4rem;
+  padding: 4rem 2rem;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
 }
 
-/* For larger screens (adjust as needed) */
-@media (min-width: 1200px) {
-  .Recipes {
-    gap: 50px;
-  }
-
-  .Recipe {
-    width: calc(30% - 50px); /* Four columns with 50px gap */
-  }
+.no-recipes h2 {
+  font-size: 2rem;
+  color: var(--color-brownie);
+  margin-bottom: 0.5rem;
 }
 
+.no-recipes p {
+  color: var(--color-coffee);
+  margin-bottom: 2rem;
+}
 
+@media (max-width: 768px) {
+  .recipes-grid {
+    grid-template-columns: 1fr;
+  }
+}

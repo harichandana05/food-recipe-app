@@ -1,0 +1,146 @@
+/* CookingTimer.css */
+.cooking-timer-container {
+  background: white;
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  text-align: center;
+  margin-top: 2rem;
+  border: 2px solid var(--color-cream);
+  max-width: 400px;
+}
+
+.cooking-timer-container.finished {
+  animation: pulse border-color 1s infinite;
+  border-color: var(--color-caramel);
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(192, 133, 82, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(192, 133, 82, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(192, 133, 82, 0); }
+}
+
+.timer-header h3 {
+  margin: 0;
+  color: var(--color-brownie);
+  font-size: 1.2rem;
+}
+
+.timer-display-wrapper {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin: 1.5rem auto;
+}
+
+.timer-progress-ring {
+  transform: rotate(-90deg);
+}
+
+.timer-progress-bg {
+  stroke: var(--color-cream);
+}
+
+.timer-progress-bar {
+  stroke: var(--color-caramel);
+  transition: stroke-dashoffset 1s linear;
+}
+
+.timer-time {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-brownie);
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.2s;
+}
+
+.timer-time.active {
+  transform: translate(-50%, -50%) scale(1.1);
+  color: var(--color-caramel);
+}
+
+.timer-alert {
+  color: #d32f2f;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-5px); }
+}
+
+.timer-controls {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.timer-btn {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.timer-btn.start {
+  background: var(--color-caramel);
+  color: white;
+}
+.timer-btn.start:hover {
+  background: var(--color-coffee);
+}
+
+.timer-btn.pause {
+  background: #fff3e0;
+  color: var(--color-coffee);
+  border: 1.5px solid var(--color-caramel);
+}
+
+.timer-btn.reset {
+  background: #f5f5f5;
+  color: #666;
+}
+
+.timer-btn.reset:hover:not(:disabled) {
+  background: #ffebee;
+  color: #d32f2f;
+}
+
+.timer-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.timer-quick-adds {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.timer-quick-adds button {
+  background: var(--color-cream);
+  color: var(--color-coffee);
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.timer-quick-adds button:hover {
+  background: rgba(192, 133, 82, 0.25);
+}

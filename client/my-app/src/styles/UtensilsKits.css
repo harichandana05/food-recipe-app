@@ -1,0 +1,120 @@
+/* UtensilsKits.css */
+.utensils-container {
+  max-width: 1200px;
+  margin: 6rem auto 3rem;
+  padding: 0 1.5rem;
+  color: var(--color-brownie);
+}
+
+.utensils-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.utensils-header h1 {
+  font-size: 2.8rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-brownie);
+}
+
+.utensils-header p {
+  font-size: 1.2rem;
+  color: var(--color-coffee);
+}
+
+.kits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.kit-card {
+  background: white;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-top: 5px solid var(--color-caramel);
+}
+
+.kit-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(192, 133, 82, 0.15);
+}
+
+.kit-icon {
+  font-size: 3.5rem;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.kit-name {
+  font-size: 1.6rem;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  color: var(--color-brownie);
+}
+
+.kit-desc {
+  text-align: center;
+  color: var(--color-coffee);
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.4;
+}
+
+.tools-list {
+  background: rgba(192, 133, 82, 0.08);
+  padding: 1.5rem;
+  border-radius: 15px;
+}
+
+.tools-list h3 {
+  font-size: 1.1rem;
+  margin-top: 0;
+  margin-bottom: 1.2rem;
+  color: var(--color-brownie);
+  border-bottom: 1px solid rgba(192, 133, 82, 0.2);
+  padding-bottom: 0.5rem;
+}
+
+.tools-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tools-list li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+  font-size: 1.05rem;
+  color: var(--color-brownie);
+}
+
+.tools-list li:last-child {
+  margin-bottom: 0;
+}
+
+.tool-emoji {
+  font-size: 1.3rem;
+  background: white;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.tool-name {
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .utensils-header h1 {
+    font-size: 2.2rem;
+  }
+}

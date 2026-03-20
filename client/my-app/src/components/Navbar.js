@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 import "../App.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBars, faRotate } from "@fortawesome/free-solid-svg-icons";
+import { faBars } from "@fortawesome/free-solid-svg-icons";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -37,44 +37,71 @@ const Navbar = () => {
             style={isOpen ? { transform: "rotate(90deg)" } : {}}
           />
 
-          <h2>Recipe Sharing App</h2>
+          <Link to="/" className="brand-logo" style={{ textDecoration: "none" }} onClick={handleToggleMenu}>
+            🧑‍🍳 Cookee
+          </Link>
         </div>
         <div className={`nav-right ${isOpen ? "open" : ""}`}>
           <ul>
             {auth ? (
               <>
                 <li>
-                  <NavLink to="recipes" onClick={handleToggleMenu}>
-                    Recipes
-                  </NavLink>{" "}
+                  <NavLink to="/home" onClick={handleToggleMenu}>
+                    🏠 Home
+                  </NavLink>
                 </li>
-
+                <li>
+                  <NavLink to="/recipes" onClick={handleToggleMenu}>
+                    📖 Recipes
+                  </NavLink>
+                </li>
                 <li>
                   <NavLink to="/addRecipe" onClick={handleToggleMenu}>
-                    Add Recipe
-                  </NavLink>{" "}
+                    ✨ Create
+                  </NavLink>
+                </li>
+                <li>
+                  <NavLink to="/kits" onClick={handleToggleMenu}>
+                    🧰 Kits
+                  </NavLink>
+                </li>
+                <li>
+                  <NavLink to="/locations" onClick={handleToggleMenu}>
+                    🌍 Locations
+                  </NavLink>
+                </li>
+                <li>
+                  <NavLink to="/chat" onClick={handleToggleMenu}>
+                    💬 Chat
+                  </NavLink>
                 </li>
                 <li>
                   <NavLink to="/favouriteRecipes" onClick={handleToggleMenu}>
-                    Favourites
-                  </NavLink>{" "}
+                    ❤️ Favourites
+                  </NavLink>
                 </li>
                 <li>
-                  <NavLink to="login" onClick={LogoutUser}>
-                    Logout
+                  <NavLink to="/profile" onClick={handleToggleMenu}>
+                    👤 Profile
                   </NavLink>
+                </li>
+                <li>
+                  <button className="nav-logout-btn" onClick={LogoutUser}>
+                    🚪 Logout
+                  </button>
                 </li>
               </>
             ) : (
               <>
                 <li>
-                  <NavLink to="login">Login</NavLink>{" "}
+                  <NavLink to="/login" className="auth-btn">
+                    🔑 Login
+                  </NavLink>
                 </li>
                 <li>
-                  <NavLink to="signup">SignUp</NavLink>
-                </li>
-                <li>
-                  <NavLink to="forgotPassword">Forgot Password</NavLink>
+                  <NavLink to="/signup" className="auth-btn highlight">
+                    🚀 SignUp
+                  </NavLink>
                 </li>
               </>
             )}

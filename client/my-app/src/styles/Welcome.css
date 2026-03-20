@@ -1,0 +1,111 @@
+.welcome-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-cream);
+  padding: 6rem 2rem 2rem;
+}
+
+.welcome-content {
+  background: white;
+  max-width: 600px;
+  width: 100%;
+  padding: 3rem 2rem;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.welcome-logo-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.welcome-logo-svg {
+  width: 140px;
+  height: 140px;
+  box-shadow: 0 5px 20px rgba(94, 48, 35, 0.2);
+  border-radius: 50%;
+}
+
+.welcome-title {
+  font-size: 3rem;
+  color: var(--color-brownie);
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.welcome-subtitle {
+  font-size: 1.2rem;
+  color: var(--color-caramel);
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.welcome-description {
+  color: var(--color-coffee);
+  line-height: 1.6;
+  font-size: 1.05rem;
+  margin-bottom: 2.5rem;
+  padding: 0 1rem;
+}
+
+.welcome-description p {
+  margin-bottom: 1rem;
+}
+
+.welcome-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.welcome-btn {
+  padding: 0.8rem 2.5rem;
+  border-radius: 25px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  min-width: 150px;
+}
+
+.welcome-btn.primary {
+  background: linear-gradient(135deg, var(--color-caramel), var(--color-coffee));
+  color: white;
+  box-shadow: 0 4px 15px rgba(192, 133, 82, 0.3);
+}
+
+.welcome-btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(192, 133, 82, 0.4);
+}
+
+.welcome-btn.secondary {
+  background: var(--color-cream);
+  color: var(--color-brownie);
+  border: 2px solid var(--color-caramel);
+}
+
+.welcome-btn.secondary:hover {
+  background: var(--color-caramel);
+  color: white;
+  transform: translateY(-2px);
+}

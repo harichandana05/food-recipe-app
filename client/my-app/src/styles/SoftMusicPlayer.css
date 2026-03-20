@@ -1,0 +1,134 @@
+/* SoftMusicPlayer.css */
+.soft-music-player {
+  background: white;
+  border-radius: 16px;
+  padding: 1.2rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  border: 1px solid #eaeaea;
+  transition: all 0.3s ease;
+}
+
+.soft-music-player.playing {
+  border-color: var(--color-caramel);
+  box-shadow: 0 8px 25px rgba(192, 133, 82, 0.15);
+  background: rgba(192, 133, 82, 0.03);
+}
+
+.music-icon-wrapper {
+  width: 60px;
+  height: 60px;
+  background: var(--color-cream);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.music-icon {
+  font-size: 1.8rem;
+  color: var(--color-brownie);
+}
+
+.music-icon.spin {
+  animation: spinSlow 5s linear infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.music-controls {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.music-info h4 {
+  margin: 0;
+  color: var(--color-brownie);
+  font-size: 1.1rem;
+}
+
+.music-info p {
+  margin: 0;
+  color: var(--color-coffee);
+  font-size: 0.85rem;
+}
+
+.music-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 0.2rem;
+}
+
+.play-pause-btn {
+  background: var(--color-caramel);
+  color: white;
+  border: none;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+  min-width: 80px;
+}
+
+.play-pause-btn:hover {
+  background: var(--color-coffee);
+}
+
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.volume-icon {
+  font-size: 1.1rem;
+}
+
+.volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100px;
+  height: 6px;
+  background: #e0e0e0;
+  border-radius: 4px;
+  outline: none;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-caramel);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+  background: var(--color-coffee);
+}
+
+@media (max-width: 600px) {
+  .soft-music-player {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+  .music-actions {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}

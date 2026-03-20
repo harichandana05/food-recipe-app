@@ -26,10 +26,12 @@ const RegisterRoute = require("./routes/RegisterRoute");
 const verifyToken = require("./Middleware/middleware");
 const RecipeRoute = require("./routes/RecipeRoute");
 const ForgotPassword = require("./routes/forgotPassword");
+const ChatRoute = require("./routes/ChatRoute");
 
 app.use("/auth", LoginRoute);
 app.use("/auth", RegisterRoute);
 app.use("/auth", RecipeRoute);
+app.use("/auth/chat", ChatRoute);
 app.use("/auth", router);
 app.use("/auth", ForgotPassword);
 

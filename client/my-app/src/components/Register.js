@@ -36,6 +36,9 @@ const Register = () => {
         } else {
           toast.success("Registration successful.");
           localStorage.setItem("token", user.token);
+          localStorage.setItem("userId", user.newUser._id);
+          localStorage.setItem("userName", user.newUser.name);
+          localStorage.setItem("userEmail", user.newUser.email);
           setTimeout(() => {
             window.location.href = "/";
           }, 4000);

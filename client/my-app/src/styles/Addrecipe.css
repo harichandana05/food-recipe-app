@@ -1,94 +1,149 @@
 /* AddRecipe.css */
-
 .add-recipe {
+  max-width: 720px;
+  margin: 7rem auto 3rem;
+  padding: 2.5rem;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
 
-    max-width: 600px;
-    margin: 0 auto;
-    padding: 20px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    background-color: #fff;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    margin-top: 6rem;
+.add-recipe h2 {
+  font-size: 2rem;
+  color: var(--color-brownie);
+  margin-bottom: 2rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.add-recipe form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.add-recipe form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.add-recipe label {
+  font-weight: 600;
+  color: var(--color-brownie);
+  font-size: 0.95rem;
+}
+
+.add-recipe input[type="text"],
+.add-recipe select,
+.add-recipe textarea {
+  padding: 0.8rem 1.2rem;
+  border: 1.5px solid #eaeaea;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  background: #fbfbfb;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.add-recipe input[type="text"]:focus,
+.add-recipe select:focus,
+.add-recipe textarea:focus {
+  border-color: var(--color-caramel);
+  background: #fff;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(192, 133, 82, 0.1);
+}
+
+.add-recipe textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.ingredient-row {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.ingredient-row input {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.remove-ingredient-btn {
+  background: #ffebee;
+  color: #d32f2f;
+  border: none;
+  border-radius: 8px;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.remove-ingredient-btn:hover {
+  background: #ffcdd2;
+  color: #c62828;
+}
+
+.add-ingredient-btn {
+  background: #eef7ee;
+  color: #2e7d32;
+  border: 1.5px dashed #2e7d32;
+  padding: 0.8rem 1.2rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.2s;
+  margin-top: 0.5rem;
+  align-self: flex-start;
+}
+
+.add-ingredient-btn:hover {
+  background: #c8e6c9;
+}
+
+.image-preview {
+  margin-top: 1rem;
+  width: 100%;
+  max-height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #eee;
+}
+
+.add-recipe button[type="submit"] {
+  background: linear-gradient(135deg, var(--color-caramel), var(--color-coffee));
+  color: white;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 1rem;
+  box-shadow: 0 4px 15px rgba(192, 133, 82, 0.3);
+}
+
+.add-recipe button[type="submit"]:hover {
+  background: linear-gradient(135deg, var(--color-coffee), var(--color-brownie));
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(192, 133, 82, 0.4);
+}
+
+@media (max-width: 600px) {
+  .add-recipe {
+    margin: 5rem 1rem 2rem;
+    padding: 1.5rem;
   }
-  
-  .add-recipe h2 {
-    font-size: 24px;
-    margin-bottom: 20px;
-    color: #333;
-  }
-  
-  .add-recipe form {
-    display: flex;
-    flex-direction: column;
-  }
-  
-  .add-recipe label {
-    font-weight: bold;
-    margin-bottom: 5px;
-    color: #333;
-  }
-  
-  .add-recipe input[type="text"],
-  .add-recipe textarea {
-    padding: 10px;
-    margin-bottom: 15px;
-    border: 1px solid #ccc;
-    border-radius: 3px;
-    font-size: 16px;
-  }
-  
-  .add-recipe input[type="text"] {
-    width: 100%;
-  }
-  
-  .add-recipe textarea {
-    width: 100%;
-    height: 150px;
-  }
-  
-  .add-recipe button[type="submit"],
-  .add-recipe button[type="button"] {
-    background-color: #007bff;
-    color: #fff;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 3px;
-    font-size: 16px;
-    cursor: pointer;
-  }
-  
-  .add-recipe button[type="button"] {
-    background-color: #28a745;
-  }
-  
-  .add-recipe button[type="submit"]:hover,
-  .add-recipe button[type="button"]:hover {
-    background-color: #0056b3;
-  }
-  
-  /* Additional styling for ingredient inputs */
-  .add-recipe .ingredient-inputs {
-    display: flex;
-    flex-direction: column;
-  }
-  
-  .add-recipe .ingredient-inputs input[type="text"] {
-    width: 100%;
-    margin-bottom: 10px;
-  }
-  
-  .add-recipe .ingredient-inputs button {
-    align-self: flex-start;
-    background-color: #ffc107;
-  }
-  
-  .add-recipe .ingredient-inputs button:hover {
-    background-color: #ff9800;
-  }
-  
-  @media (min-width: 320px) and (max-width: 480px) {
-    .add-recipe {
-      margin-top: 5rem;
-    }
-  }
+}

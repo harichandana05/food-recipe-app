@@ -2,13 +2,14 @@ import React, { useState } from "react";
 import "../App.css";
 import { Link } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css"; // Import the CSS for styling
+import "react-toastify/dist/ReactToastify.css";
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showError, setShowError] = useState(false);
   const Email = email.toLowerCase();
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -18,20 +19,20 @@ const Login = () => {
     }
 
     try {
-      let response = await fetch(
-        "http://localhost:2000/auth/login",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email: Email, password }),
-        }
-      );
+      let response = await fetch("http://localhost:2000/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: Email, password }),
+      });
 
       response = await response.json();
 
       if (!response.error) {
         toast.success("Login Successful");
         localStorage.setItem("token", response.token);
+        localStorage.setItem("userId", response.user._id);
+        localStorage.setItem("userName", response.user.name);
+        localStorage.setItem("userEmail", response.user.email);
 
         setTimeout(() => {
           window.location.href = "/";
@@ -40,7 +41,7 @@ const Login = () => {
         toast.error(response.error);
       }
     } catch (error) {
-      console.error("An error occurred while registering user:", error);
+      console.error("An error occurred while logging in:", error);
     }
   };
 
