@@ -1,0 +1,9 @@
+{
+  "name": "recipe-app",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "cd server && node index.js",
+    "build": "cd client/my-app && npm install && npm run build",
+    "postinstall": "cd server && npm install"
+  }
+}

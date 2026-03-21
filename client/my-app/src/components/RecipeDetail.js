@@ -30,7 +30,7 @@ const RecipeDetail = () => {
 
   const fetchRecipe = async () => {
     try {
-      const response = await fetch(`http://localhost:2000/auth/recipe/${id}`, {
+      const response = await fetch(`/auth/recipe/${id}`, {
         headers: { Authorization: `${localStorage.getItem("token")}` },
       });
       if (!response.ok) {
@@ -93,7 +93,7 @@ const RecipeDetail = () => {
   const handleDelete = async () => {
     if (!window.confirm("Are you sure you want to delete this recipe?")) return;
     try {
-      const response = await fetch(`http://localhost:2000/auth/recipe/${id}`, {
+      const response = await fetch(`/auth/recipe/${id}`, {
         method: "DELETE",
       });
       if (response.ok) {
@@ -109,7 +109,7 @@ const RecipeDetail = () => {
 
   const handleAddToFavorites = async () => {
     try {
-      const response = await fetch(`http://localhost:2000/auth/likedRecipes/${id}`, {
+      const response = await fetch(`/auth/likedRecipes/${id}`, {
         method: "POST",
       });
       if (response.ok) {
@@ -126,7 +126,7 @@ const RecipeDetail = () => {
 
   const handleLike = async () => {
     try {
-      const response = await fetch(`http://localhost:2000/auth/recipe/${id}/like`, {
+      const response = await fetch(`/auth/recipe/${id}/like`, {
         method: "POST",
         headers: { Authorization: `${localStorage.getItem("token")}` },
       });
@@ -153,7 +153,7 @@ const RecipeDetail = () => {
     }
     try {
       setIsUploading(true);
-      const res = await fetch(`http://localhost:2000/auth/recipe/${id}/uploadPic`, {
+      const res = await fetch(`/auth/recipe/${id}/uploadPic`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

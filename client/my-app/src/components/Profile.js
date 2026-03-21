@@ -30,7 +30,7 @@ const Profile = () => {
 
       // 1. Fetch All Recipes, filter by what this user uploaded
       // (Using the name matching or userId matching if back-end supports it)
-      const recipesRes = await fetch("http://localhost:2000/auth/recipe", { headers });
+      const recipesRes = await fetch("/auth/recipe", { headers });
       const allRecipes = await recipesRes.json();
       
       const userUploads = allRecipes.filter(
@@ -40,7 +40,7 @@ const Profile = () => {
       setUploadedRecipes(userUploads);
 
       // 2. Fetch Saved/Liked Recipes
-      const savedRes = await fetch("http://localhost:2000/auth/likedRecipes", { headers });
+      const savedRes = await fetch("/auth/likedRecipes", { headers });
       const allSaved = await savedRes.json();
       setSavedRecipes(allSaved);
 

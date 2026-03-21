@@ -27,7 +27,7 @@ const EditRecipe = () => {
 
   const fetchRecipe = async () => {
     try {
-      const response = await fetch(`http://localhost:2000/auth/recipe/${id}`, {
+      const response = await fetch(`/auth/recipe/${id}`, {
         headers: { Authorization: `${localStorage.getItem("token")}` },
       });
       if (!response.ok) {
@@ -90,7 +90,7 @@ const EditRecipe = () => {
     }
 
     try {
-      const response = await fetch(`http://localhost:2000/auth/recipe/${id}`, {
+      const response = await fetch(`/auth/recipe/${id}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

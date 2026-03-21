@@ -59,7 +59,7 @@ const AddRecipe = () => {
     }
 
     try {
-      const response = await fetch("http://localhost:2000/auth/recipe", {
+      const response = await fetch("/auth/recipe", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

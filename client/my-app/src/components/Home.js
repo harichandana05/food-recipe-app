@@ -23,7 +23,7 @@ const Home = () => {
   const userName = localStorage.getItem("userName") || "Chef";
 
   useEffect(() => {
-    fetch("http://localhost:2000/auth/recipe", {
+    fetch("/auth/recipe", {
       headers: { Authorization: `${localStorage.getItem("token")}` },
     })
       .then((res) => res.json())

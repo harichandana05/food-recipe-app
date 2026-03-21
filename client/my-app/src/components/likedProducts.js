@@ -14,7 +14,7 @@ const LikedProducts = () => {
     try {
       // Make a GET request to the /api/liked-products endpoint
       const response = await fetch(
-        "http://localhost:2000/auth/likedRecipes"
+        "/auth/likedRecipes"
       );
 
       if (!response.ok) {
@@ -38,7 +38,7 @@ const LikedProducts = () => {
         )
       ) {
         const response = await fetch(
-          `http://localhost:2000/auth/removeLiked/${recipeId}`,
+          `/auth/removeLiked/${recipeId}`,
           {
             method: "DELETE",
           }

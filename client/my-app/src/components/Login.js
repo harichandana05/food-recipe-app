@@ -19,7 +19,7 @@ const Login = () => {
     }
 
     try {
-      let response = await fetch("http://localhost:2000/auth/login", {
+      let response = await fetch("/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: Email, password }),

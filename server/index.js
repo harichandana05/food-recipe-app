@@ -4,6 +4,7 @@ const cors = require("cors");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const dotenv = require("dotenv");
+const path = require("path");
 dotenv.config();
 console.log("PORT:", process.env.PORT);
 console.log("MONGODB_URI:", process.env.MONGODB_URI);
@@ -39,8 +40,15 @@ router.get("/", verifyToken, Home.Home);
 
 module.exports = router;
 
+// Serve frontend static files
+app.use(express.static(path.join(__dirname, "../client/my-app/build")));
+
+app.get("*", (req, res) => {
+  res.sendFile(path.join(__dirname, "../client/my-app/build", "index.html"));
+});
+
 if (config) {
-  app.listen(process.env.PORT, () => {
-    console.log(`Server Started on port ${process.env.PORT}`);
+  app.listen(process.env.PORT || 2000, () => {
+    console.log(`Server Started on port ${process.env.PORT || 2000}`);
   });
 }

@@ -26,7 +26,7 @@ const Chat = () => {
 
   const fetchUserById = async (id) => {
     try {
-      const res = await fetch(`http://localhost:2000/auth/chat/users/${id}`, {
+      const res = await fetch(`/auth/chat/users/${id}`, {
         headers: { Authorization: token },
       });
       if (res.ok) {
@@ -41,7 +41,7 @@ const Chat = () => {
 
   const fetchRecentUsers = async () => {
     try {
-      const res = await fetch(`http://localhost:2000/auth/chat/users/recent`, {
+      const res = await fetch(`/auth/chat/users/recent`, {
         headers: { Authorization: token },
       });
       if (res.ok) {
@@ -59,7 +59,7 @@ const Chat = () => {
       return;
     }
     try {
-      const res = await fetch(`http://localhost:2000/auth/chat/users/search?keyword=${keyword}`, {
+      const res = await fetch(`/auth/chat/users/search?keyword=${keyword}`, {
         headers: { Authorization: token },
       });
       if (res.ok) {
@@ -73,7 +73,7 @@ const Chat = () => {
   const fetchMessages = async (friendId) => {
     if (!friendId) return;
     try {
-      const res = await fetch(`http://localhost:2000/auth/chat/${friendId}`, {
+      const res = await fetch(`/auth/chat/${friendId}`, {
         headers: { Authorization: token },
       });
       if (res.ok) {
@@ -111,7 +111,7 @@ const Chat = () => {
     setMessages(prev => [...prev, tempMsg]);
 
     try {
-      await fetch("http://localhost:2000/auth/chat/send", {
+      await fetch("/auth/chat/send", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

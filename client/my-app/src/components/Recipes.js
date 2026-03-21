@@ -49,7 +49,7 @@ const Recipes = () => {
     
     const queryString = queryParams.length ? `?${queryParams.join("&")}` : "";
 
-    fetch(`http://localhost:2000/auth/recipe${queryString}`, {
+    fetch(`/auth/recipe${queryString}`, {
       method: "GET",
       headers: {
         Authorization: `${localStorage.getItem("token")}`,
@@ -70,7 +70,7 @@ const Recipes = () => {
   const handleDeleteRecipe = async (recipeId) => {
     try {
       if (window.confirm("Are you sure you want to delete this recipe?")) {
-        const response = await fetch(`http://localhost:2000/auth/recipe/${recipeId}`, {
+        const response = await fetch(`/auth/recipe/${recipeId}`, {
           method: "DELETE",
         });
 
@@ -89,7 +89,7 @@ const Recipes = () => {
 
   const handleAddToFavorites = async (recipeId) => {
     try {
-      const response = await fetch(`http://localhost:2000/auth/likedRecipes/${recipeId}`, {
+      const response = await fetch(`/auth/likedRecipes/${recipeId}`, {
         method: "POST",
       });
 
@@ -113,7 +113,7 @@ const Recipes = () => {
 
   const handleLike = async (recipeId) => {
     try {
-      const response = await fetch(`http://localhost:2000/auth/recipe/${recipeId}/like`, {
+      const response = await fetch(`/auth/recipe/${recipeId}/like`, {
         method: "POST",
         headers: {
           Authorization: `${localStorage.getItem("token")}`,
